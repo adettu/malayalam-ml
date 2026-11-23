@@ -1,0 +1,6 @@
+#lang shplait
+
+fun greet(name):
+    string_append("Hello, ", name)
+
+greet("World")
