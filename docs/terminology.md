@@ -29,3 +29,7 @@
 |Pattern matching	|match	|പൊരുത്തം|
 |Recursion	|—	|സ്വാവർത്തനം| 
 |Polymorphism	|—	|ബഹുരൂപത| 
+|Natural number	|Nat	|നിസർഗ്ഗസംഖ്യ  |
+|Operator    |—	| ചിഹ്നം  |
+|Formals   |—	| ഔപചാരികങ്ങൾ  |
+|Actuals   |—	| യഥാർത്ഥങ്ങൾ  |
