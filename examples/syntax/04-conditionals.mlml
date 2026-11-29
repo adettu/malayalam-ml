@@ -1,0 +1,11 @@
+സംഖ്യ > 0 എങ്കിൽ:
+    ശരി
+അല്ലെങ്കിൽ:
+    തെറ്റ്
+
+//Shplait തുല്യമായത്
+fun is_positive(x):
+  if x > 0:
+    true
+  else:
+    false
