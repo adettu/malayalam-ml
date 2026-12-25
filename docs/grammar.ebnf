@@ -1,5 +1,10 @@
-(* program = { definition } ; *)
-പ്രോഗ്രാം = { നിർവചനം } ;
+(* program = { NEWLINE },
+   [ definition, { NEWLINE, { NEWLINE }, definition } ],
+   { NEWLINE }, EOF ; *)
+പ്രോഗ്രാം = { NEWLINE },
+            [ നിർവചനം,
+              { NEWLINE, { NEWLINE }, നിർവചനം } ],
+            { NEWLINE }, EOF ;
 
 
 (* definition = value_definition
@@ -14,8 +19,15 @@
 മൂല്യനിർവചനം = "നിർവചനം", തിരിച്ചറിയൽനാമം, "=", വ്യഞ്ജകം ;
 
 
-(* function_definition = "fun", identifier, "(", parameter_list, ")", "=", expression ; *)
-ഫലനനിർവചനം = "ഫലനം", തിരിച്ചറിയൽനാമം, "(", പരാമിതിപ്പട്ടിക, ")", "=", വ്യഞ്ജകം ;
+(* function_definition = "fun", identifier, "(",
+   parameter_list, ")", "=", function_body ; *)
+ഫലനനിർവചനം = "ഫലനം", തിരിച്ചറിയൽനാമം,
+                "(", പരാമിതിപ്പട്ടിക, ")",
+                "=", ഫലനശരീരം ;
+
+
+(* function_body = expression | block ; *)
+ഫലനശരീരം = വ്യഞ്ജകം | ഖണ്ഡം ;
 
 
 (* parameter_list = identifier, { ",", identifier } ; *)
@@ -26,8 +38,17 @@
 തരപ്രഖ്യാപനം = തിരിച്ചറിയൽനാമം, ":", തരം ;
 
 
-(* type = "Int" | "Boolean" | "String" ; *)
-തരം = "പൂർണ്ണസംഖ്യ" | "ബൂലിയൻ" | "വാക്യം" ;
+(* type = primitive_type, [ "->", type ]
+        | "(", type_list, ")", "->", type ; *)
+തരം = അടിസ്ഥാനതരം, [ "->", തരം ] | "(", തരപ്പട്ടിക, ")", "->", തരം ;
+
+
+(* primitive_type = "Int" | "Boolean" | "String" ; *)
+അടിസ്ഥാനതരം = "പൂർണ്ണസംഖ്യ" | "ബൂലിയൻ" | "വാക്യം" ;
+
+
+(* type_list = type, { ",", type } ; *)
+തരപ്പട്ടിക = തരം, { ",", തരം } ;
 
 
 (* function_application = identifier, "(", argument_list, ")" ; *)
@@ -38,14 +59,21 @@
 യഥാർത്ഥപ്പട്ടിക = വ്യഞ്ജകം, { ",", വ്യഞ്ജകം } ;
 
 
-(* expression = integer
-              | boolean
-              | string
-              | identifier
-              | expression, operator, expression
-              | function_application ; *)
-(* expression = comparison_expression ; *)
-വ്യഞ്ജകം = താരതമ്യവ്യഞ്ജകം ;
+
+
+(* expression = comparison_expression,
+   [ conditional_suffix ] ; *)
+വ്യഞ്ജകം = താരതമ്യവ്യഞ്ജകം,
+           [ നിബന്ധനാഭാഗം ] ;
+
+
+(* conditional_suffix = "if", ":", block,
+   NEWLINE, "else", ":", block ; *)
+നിബന്ധനാഭാഗം = "എങ്കിൽ", ":", ഖണ്ഡം,
+                NEWLINE, "അല്ലെങ്കിൽ", ":", ഖണ്ഡം ;
+
+(* block = NEWLINE, INDENT, expression, DEDENT ; *)
+ഖണ്ഡം = NEWLINE, INDENT, വ്യഞ്ജകം, DEDENT ;
 
 (* comparison_expression = additive_expression,
    [ comparison_operator, additive_expression ] ; *)
@@ -91,4 +119,30 @@
 താരതമ്യചിഹ്നം = "==" | "!="
               | "<"  | ">"
               | "<=" | ">=" ;
+
+(* integer = digit, { digit } ; *)
+സംഖ്യ = അക്കം, { അക്കം } ;
+
+
+(* digit = "0" | "1" | "2" | "3" | "4"
+         | "5" | "6" | "7" | "8" | "9" ; *)
+അക്കം = "0" | "1" | "2" | "3" | "4"
+       | "5" | "6" | "7" | "8" | "9" ;
+
+
+(* boolean = "true" | "false" ; *)
+ബൂലിയൻ = "ശരി" | "തെറ്റ്" ;
+
+
+(* string = QUOTE, { string_character }, QUOTE ; *)
+വാക്യം = QUOTE, { വാക്യാക്ഷരം }, QUOTE ;
+
+(* identifier = letter,
+   { letter | combining_mark | digit | "_" } ; *)
+തിരിച്ചറിയൽനാമം = അക്ഷരം,
+                   { അക്ഷരം | സംയോജകചിഹ്നം | അക്കം | "_" } ;
+
+
+(* letter = malayalam_letter | english_letter ; *)
+അക്ഷരം = മലയാളാക്ഷരം | ഇംഗ്ലീഷക്ഷരം ;
 
