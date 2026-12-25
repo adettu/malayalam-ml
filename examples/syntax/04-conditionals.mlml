@@ -4,8 +4,7 @@
     അല്ലെങ്കിൽ:
         -x
 //Shplait തുല്യമായത്
-fun is_positive(x):
-  if x > 0:
-    true
-  else:
-    false
+fun absolute(x):
+  if x >= 0
+  | x
+  | -x
