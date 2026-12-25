@@ -1,8 +1,22 @@
+(* program = { definition } ; *)
 പ്രോഗ്രാം = { നിർവചനം } ;
 
+
+(* definition = value_definition
+              | function_definition
+              | type_declaration ; *)
 നിർവചനം = മൂല്യനിർവചനം
           | ഫലനനിർവചനം
           | തരപ്രഖ്യാപനം ;
 
+(* value_definition = "def", identifier, "=", expression ; *)
 മൂല്യനിർവചനം = "നിർവചനം", തിരിച്ചറിയൽനാമം, "=", വ്യഞ്ജകം ;
+
+(* function_definition = "def", identifier, "(", { identifier }, ")", "=", expression ; *)
+ഫലനനിർവചനം = "നിർവചനം", തിരിച്ചറിയൽനാമം, "(", { തിരിച്ചറിയൽനാമം }, ")", "=", വ്യഞ്ജകം ;
+
+(* type_declaration = identifier, ":", type ; *)
+തരപ്രഖ്യാപനം = തിരിച്ചറിയൽനാമം, ":", തരം ;
+
+
 
