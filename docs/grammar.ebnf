@@ -9,14 +9,44 @@
           | ഫലനനിർവചനം
           | തരപ്രഖ്യാപനം ;
 
+
 (* value_definition = "def", identifier, "=", expression ; *)
 മൂല്യനിർവചനം = "നിർവചനം", തിരിച്ചറിയൽനാമം, "=", വ്യഞ്ജകം ;
 
-(* function_definition = "def", identifier, "(", { identifier }, ")", "=", expression ; *)
-ഫലനനിർവചനം = "നിർവചനം", തിരിച്ചറിയൽനാമം, "(", { തിരിച്ചറിയൽനാമം }, ")", "=", വ്യഞ്ജകം ;
+
+(* function_definition = "fun", identifier, "(", parameter_list, ")", "=", expression ; *)
+ഫലനനിർവചനം = "ഫലനം", തിരിച്ചറിയൽനാമം, "(", പരാമിതിപ്പട്ടിക, ")", "=", വ്യഞ്ജകം ;
+
+
+(* parameter_list = identifier, { ",", identifier } ; *)
+പരാമിതിപ്പട്ടിക = തിരിച്ചറിയൽനാമം, { ",", തിരിച്ചറിയൽനാമം } ;
+
 
 (* type_declaration = identifier, ":", type ; *)
 തരപ്രഖ്യാപനം = തിരിച്ചറിയൽനാമം, ":", തരം ;
 
 
+(* type = "Int" | "Boolean" | "String" ; *)
+തരം = "പൂർണ്ണസംഖ്യ" | "ബൂലിയൻ" | "വാക്യം" ;
 
+
+(* function_application = identifier, "(", argument_list, ")" ; *)
+ഫലനപ്രയോഗം = തിരിച്ചറിയൽനാമം, "(", യഥാർത്ഥപ്പട്ടിക, ")" ;
+
+
+(* argument_list = expression, { ",", expression } ; *)
+യഥാർത്ഥപ്പട്ടിക = വ്യഞ്ജകം, { ",", വ്യഞ്ജകം } ;
+
+
+(* expression = integer
+              | boolean
+              | string
+              | identifier
+              | expression, operator, expression
+              | function_application ; *)
+വ്യഞ്ജകം = സംഖ്യ
+          | ബൂലിയൻ
+          | വാക്യം
+          | തിരിച്ചറിയൽനാമം
+          | വ്യഞ്ജകം, ഓപ്പറേറ്റർ, വ്യഞ്ജകം
+          | ഫലനപ്രയോഗം ;
