@@ -44,14 +44,8 @@
               | identifier
               | expression, operator, expression
               | function_application ; *)
-വ്യഞ്ജകം = സംഖ്യ
-          | ബൂലിയൻ
-          | വാക്യം
-          | തിരിച്ചറിയൽനാമം
-          | വ്യഞ്ജകം, ഓപ്പറേറ്റർ, വ്യഞ്ജകം
-          | ഫലനപ്രയോഗം ;
-
-
+(* expression = comparison_expression ; *)
+വ്യഞ്ജകം = താരതമ്യവ്യഞ്ജകം ;
 
 (* comparison_expression = additive_expression,
    [ comparison_operator, additive_expression ] ; *)
