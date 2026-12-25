@@ -50,3 +50,51 @@
           | തിരിച്ചറിയൽനാമം
           | വ്യഞ്ജകം, ഓപ്പറേറ്റർ, വ്യഞ്ജകം
           | ഫലനപ്രയോഗം ;
+
+
+
+(* comparison_expression = additive_expression,
+   [ comparison_operator, additive_expression ] ; *)
+താരതമ്യവ്യഞ്ജകം = സങ്കലനവ്യഞ്ജകം,
+                 [ താരതമ്യചിഹ്നം, സങ്കലനവ്യഞ്ജകം ] ;
+
+
+(* additive_expression = multiplicative_expression,
+   { ("+" | "-"), multiplicative_expression } ; *)
+സങ്കലനവ്യഞ്ജകം = ഗുണനവ്യഞ്ജകം,
+                { ("+" | "-"), ഗുണനവ്യഞ്ജകം } ;
+
+
+(* multiplicative_expression = unary_expression,
+   { ("*" | "/"), unary_expression } ; *)
+ഗുണനവ്യഞ്ജകം = ഏകാംഗവ്യഞ്ജകം,
+               { ("*" | "/"), ഏകാംഗവ്യഞ്ജകം } ;
+
+
+(* unary_expression = "-", unary_expression
+                    | primary_expression ; *)
+ഏകാംഗവ്യഞ്ജകം = "-", ഏകാംഗവ്യഞ്ജകം
+               | പ്രാഥമികവ്യഞ്ജകം ;
+
+
+(* primary_expression = integer
+                       | boolean
+                       | string
+                       | identifier
+                       | function_application
+                       | "(", expression, ")" ; *)
+പ്രാഥമികവ്യഞ്ജകം = സംഖ്യ
+                  | ബൂലിയൻ
+                  | വാക്യം
+                  | തിരിച്ചറിയൽനാമം
+                  | ഫലനപ്രയോഗം
+                  | "(", വ്യഞ്ജകം, ")" ;
+
+
+(* comparison_operator = "==" | "!="
+                       | "<"  | ">"
+                       | "<=" | ">=" ; *)
+താരതമ്യചിഹ്നം = "==" | "!="
+              | "<"  | ">"
+              | "<=" | ">=" ;
+
