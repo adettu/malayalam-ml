@@ -4,7 +4,7 @@
     അല്ലെങ്കിൽ:
         -x
 //Shplait തുല്യമായത്
-fun absolute(x):
-  if x >= 0
-  | x
-  | -x
+//fun absolute(x):
+//  if x >= 0
+//  | x
+//  | -x
