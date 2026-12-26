@@ -1,12 +1,9 @@
 #lang racket
 
-(require (except-in parser-tools/lex token?)
-         (prefix-in : parser-tools/lex-sre)
-         "token.rkt")
+(require parser-tools/lex
+         (prefix-in : parser-tools/lex-sre))
 
 (provide raw-lexer)
-
-
 
 (define keywords
   (hash
@@ -19,7 +16,6 @@
    "പൂർണ്ണസംഖ്യ" 'INT_TYPE
    "ബൂലിയൻ" 'BOOL_TYPE
    "വാക്യം" 'STRING_TYPE))
-
 
 (define-lex-abbrevs
   (digit (char-range #\0 #\9))
@@ -43,7 +39,6 @@
 
   (horizontal-space
    (:+ (:or #\space #\tab))))
-
 
 (define (malayalam-character? c)
   (<= #x0D00 (char->integer c) #x0D7F))
@@ -89,7 +84,6 @@
      (hash-ref keywords normalized 'IDENTIFIER)
      text
      normalized)))
-
 
 (define raw-lexer
   (lexer
