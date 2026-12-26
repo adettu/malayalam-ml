@@ -53,5 +53,10 @@ These are long-term goals and are not part of the initial implementation. My pri
 
 This project is primarily a learning experience for me, and I expect its implementation to evolve as I gain a better understanding of programming languages, type systems, and compilers.
 
+
+## Language Specification — v0.1
+
+The initial syntax, grammar and lexical specification are frozen for v0.1. The focus from this point onward is on implementing and validating the language rather than introducing new language features. Any changes to the grammar during v0.1 will be limited to correcting demonstrated inconsistencies or implementation defects. New syntax, language features and compiler infrastructure will be considered in future versions.
+
 ***
 #### **This is a work in progress.**

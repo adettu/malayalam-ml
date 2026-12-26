@@ -1,10 +1,6 @@
-(* program = { NEWLINE },
-   [ definition, { NEWLINE, { NEWLINE }, definition } ],
-   { NEWLINE }, EOF ; *)
-പ്രോഗ്രാം = { NEWLINE },
-            [ നിർവചനം,
-              { NEWLINE, { NEWLINE }, നിർവചനം } ],
-            { NEWLINE }, EOF ;
+(* program = { definition }, EOF ; *)
+
+പ്രോഗ്രാം = { നിർവചനം }, EOF ;
 
 
 (* definition = value_definition
@@ -15,8 +11,11 @@
           | തരപ്രഖ്യാപനം ;
 
 
-(* value_definition = "def", identifier, "=", expression ; *)
-മൂല്യനിർവചനം = "നിർവചനം", തിരിച്ചറിയൽനാമം, "=", വ്യഞ്ജകം ;
+(* value_definition = "def", identifier, "=",
+   terminated_expression ; *)
+
+മൂല്യനിർവചനം = "നിർവചനം", തിരിച്ചറിയൽനാമം,
+                 "=", സമാപ്തവ്യഞ്ജകം ;
 
 
 (* function_definition = "fun", identifier, "(",
@@ -26,123 +25,125 @@
                 "=", ഫലനശരീരം ;
 
 
-(* function_body = expression | block ; *)
-ഫലനശരീരം = വ്യഞ്ജകം | ഖണ്ഡം ;
+(* function_body = terminated_expression | block ; *)
+
+ഫലനശരീരം = സമാപ്തവ്യഞ്ജകം | ഖണ്ഡം ;
 
 
 (* parameter_list = identifier, { ",", identifier } ; *)
-പരാമിതിപ്പട്ടിക = തിരിച്ചറിയൽനാമം, { ",", തിരിച്ചറിയൽനാമം } ;
+
+പരാമിതിപ്പട്ടിക = തിരിച്ചറിയൽനാമം,
+                  { ",", തിരിച്ചറിയൽനാമം } ;
 
 
-(* type_declaration = identifier, ":", type ; *)
-തരപ്രഖ്യാപനം = തിരിച്ചറിയൽനാമം, ":", തരം ;
+(* type_declaration = identifier, ":", type, NEWLINE ; *)
+
+തരപ്രഖ്യാപനം = തിരിച്ചറിയൽനാമം, ":", തരം, NEWLINE ;
 
 
 (* type = primitive_type, [ "->", type ]
         | "(", type_list, ")", "->", type ; *)
-തരം = അടിസ്ഥാനതരം, [ "->", തരം ] | "(", തരപ്പട്ടിക, ")", "->", തരം ;
+
+തരം = അടിസ്ഥാനതരം, [ "->", തരം ]
+      | "(", തരപ്പട്ടിക, ")", "->", തരം ;
 
 
 (* primitive_type = "Int" | "Boolean" | "String" ; *)
-അടിസ്ഥാനതരം = "പൂർണ്ണസംഖ്യ" | "ബൂലിയൻ" | "വാക്യം" ;
+
+അടിസ്ഥാനതരം = "പൂർണ്ണസംഖ്യ"
+              | "ബൂലിയൻ"
+              | "വാക്യം" ;
 
 
 (* type_list = type, { ",", type } ; *)
 തരപ്പട്ടിക = തരം, { ",", തരം } ;
 
 
-(* function_application = identifier, "(", argument_list, ")" ; *)
-ഫലനപ്രയോഗം = തിരിച്ചറിയൽനാമം, "(", യഥാർത്ഥപ്പട്ടിക, ")" ;
+(* function_application = identifier, "(",
+   argument_list, ")" ; *)
+
+ഫലനപ്രയോഗം = തിരിച്ചറിയൽനാമം,
+              "(", യഥാർത്ഥപ്പട്ടിക, ")" ;
 
 
 (* argument_list = expression, { ",", expression } ; *)
 യഥാർത്ഥപ്പട്ടിക = വ്യഞ്ജകം, { ",", വ്യഞ്ജകം } ;
 
+(* terminated_expression = expression,
+   (NEWLINE | conditional_suffix) ; *)
+
+സമാപ്തവ്യഞ്ജകം = വ്യഞ്ജകം,
+                  (NEWLINE | നിബന്ധനാഭാഗം) ;
+(* expression = comparison_expression ; *)
+
+വ്യഞ്ജകം = താരതമ്യവ്യഞ്ജകം ;
 
 
-
-(* expression = comparison_expression,
-   [ conditional_suffix ] ; *)
-വ്യഞ്ജകം = താരതമ്യവ്യഞ്ജകം,
-           [ നിബന്ധനാഭാഗം ] ;
-
-
-(* conditional_suffix = "if", ":", block,
-   NEWLINE, "else", ":", block ; *)
+(* conditional_suffix = "if", ":", block,"else", ":", block ; *)
 നിബന്ധനാഭാഗം = "എങ്കിൽ", ":", ഖണ്ഡം,
-                NEWLINE, "അല്ലെങ്കിൽ", ":", ഖണ്ഡം ;
+                "അല്ലെങ്കിൽ", ":", ഖണ്ഡം ;
 
-(* block = NEWLINE, INDENT, expression, DEDENT ; *)
-ഖണ്ഡം = NEWLINE, INDENT, വ്യഞ്ജകം, DEDENT ;
+(* block = NEWLINE, INDENT, terminated_expression, DEDENT ; *)
+ഖണ്ഡം = NEWLINE, INDENT, സമാപ്തവ്യഞ്ജകം, DEDENT ;
+
 
 (* comparison_expression = additive_expression,
    [ comparison_operator, additive_expression ] ; *)
 താരതമ്യവ്യഞ്ജകം = സങ്കലനവ്യഞ്ജകം,
-                 [ താരതമ്യചിഹ്നം, സങ്കലനവ്യഞ്ജകം ] ;
+                   [ താരതമ്യചിഹ്നം, സങ്കലനവ്യഞ്ജകം ] ;
 
 
 (* additive_expression = multiplicative_expression,
    { ("+" | "-"), multiplicative_expression } ; *)
 സങ്കലനവ്യഞ്ജകം = ഗുണനവ്യഞ്ജകം,
-                { ("+" | "-"), ഗുണനവ്യഞ്ജകം } ;
+                  { ("+" | "-"), ഗുണനവ്യഞ്ജകം } ;
 
 
 (* multiplicative_expression = unary_expression,
    { ("*" | "/"), unary_expression } ; *)
 ഗുണനവ്യഞ്ജകം = ഏകാംഗവ്യഞ്ജകം,
-               { ("*" | "/"), ഏകാംഗവ്യഞ്ജകം } ;
+                { ("*" | "/"), ഏകാംഗവ്യഞ്ജകം } ;
 
 
 (* unary_expression = "-", unary_expression
                     | primary_expression ; *)
 ഏകാംഗവ്യഞ്ജകം = "-", ഏകാംഗവ്യഞ്ജകം
-               | പ്രാഥമികവ്യഞ്ജകം ;
+                 | പ്രാഥമികവ്യഞ്ജകം ;
 
 
 (* primary_expression = integer
-                       | boolean
-                       | string
-                       | identifier
-                       | function_application
-                       | "(", expression, ")" ; *)
+                      | boolean
+                      | string
+                      | identifier
+                      | function_application
+                      | "(", expression, ")" ; *)
+
 പ്രാഥമികവ്യഞ്ജകം = സംഖ്യ
-                  | ബൂലിയൻ
-                  | വാക്യം
-                  | തിരിച്ചറിയൽനാമം
-                  | ഫലനപ്രയോഗം
-                  | "(", വ്യഞ്ജകം, ")" ;
+                   | ബൂലിയൻ
+                   | വാക്യം
+                   | തിരിച്ചറിയൽനാമം
+                   | ഫലനപ്രയോഗം
+                   | "(", വ്യഞ്ജകം, ")" ;
 
 
 (* comparison_operator = "==" | "!="
                        | "<"  | ">"
                        | "<=" | ">=" ; *)
 താരതമ്യചിഹ്നം = "==" | "!="
-              | "<"  | ">"
-              | "<=" | ">=" ;
+               | "<"  | ">"
+               | "<=" | ">=" ;
 
-(* integer = digit, { digit } ; *)
-സംഖ്യ = അക്കം, { അക്കം } ;
+(* integer = INTEGER ; *)
 
-
-(* digit = "0" | "1" | "2" | "3" | "4"
-         | "5" | "6" | "7" | "8" | "9" ; *)
-അക്കം = "0" | "1" | "2" | "3" | "4"
-       | "5" | "6" | "7" | "8" | "9" ;
-
+സംഖ്യ = INTEGER ;
 
 (* boolean = "true" | "false" ; *)
 ബൂലിയൻ = "ശരി" | "തെറ്റ്" ;
 
 
-(* string = QUOTE, { string_character }, QUOTE ; *)
-വാക്യം = QUOTE, { വാക്യാക്ഷരം }, QUOTE ;
+(* string = STRING ; *)
+വാക്യം = STRING ;
 
-(* identifier = letter,
-   { letter | combining_mark | digit | "_" } ; *)
-തിരിച്ചറിയൽനാമം = അക്ഷരം,
-                   { അക്ഷരം | സംയോജകചിഹ്നം | അക്കം | "_" } ;
+(* identifier = IDENTIFIER ; *)
 
-
-(* letter = malayalam_letter | english_letter ; *)
-അക്ഷരം = മലയാളാക്ഷരം | ഇംഗ്ലീഷക്ഷരം ;
-
+തിരിച്ചറിയൽനാമം = IDENTIFIER ;
