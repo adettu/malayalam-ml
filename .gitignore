@@ -1,2 +1,5 @@
 refs/*
 extras/
+mlml/lexer/compiled/
+*.zo
+*.dep

@@ -24,17 +24,17 @@ I do not claim to invent anything new or reinvent the wheel. My idea is for this
 
 The project is still in its early stages. So far, I have worked on the following:
 
-- [x] Defined the initial syntax of the language.
-- [x] Defined the formal grammar using EBNF.
-- [x] Defined the lexical specification.
-- [x] Created example programs in Malayalam.
-- [x] Set up the initial project structure.
-- [x] Defined the token representation and source location structures.
-- [ ] Complete the lexer using Racket's parser-tools.
-- [ ] Implement the parser and abstract syntax tree (AST).
-- [ ] Integrate the language with Shplait.
-- [ ] Support Malayalam error messages and diagnostics.
-- [ ] Complete testing and documentation.
+-  ~~Defined the initial syntax of the language.~~
+-  ~~Defined the formal grammar using EBNF.~~
+-  ~~Defined the lexical specification.~~
+-  ~~Created example programs in Malayalam.~~
+-  ~~Set up the initial project structure.~~
+-  ~~Defined the token representation and source location structures.~~
+- Complete the lexer using Racket's parser-tools.
+- Implement the parser and abstract syntax tree (AST).
+- Integrate the language with Shplait.
+- Support Malayalam error messages and diagnostics.
+- Complete testing and documentation.
 
 ## Future Plans
 
@@ -42,15 +42,16 @@ My initial goal is to build a small, working functional programming language in 
 
 Once the initial implementation is complete, I would like to explore the following:
 
-- ANTLR for lexer and parser generation.
-- MLIR for intermediate representation and compiler transformations.
-- LLVM for optimization and native code generation.
+- [ANTLR](https://www.antlr.org/) for lexer and parser generation.
+- [MLIR](https://mlir.llvm.org/) for intermediate representation and compiler transformations.
+- [LLVM](https://llvm.org/) for optimization and native code generation.
 - Compiler optimization techniques such as constant folding and partial evaluation.
 - Tree-sitter and Language Server Protocol (LSP) for editor support.
-- Lean for exploring the formal verification of language semantics and compiler transformations.
+- [Lean](https://leanprover.github.io/) for exploring the formal verification of language semantics and compiler transformations.
 
 These are long-term goals and are not part of the initial implementation. My priority is to complete a working version of the language before extending it with modern compiler infrastructure.
 
 This project is primarily a learning experience for me, and I expect its implementation to evolve as I gain a better understanding of programming languages, type systems, and compilers.
 
-## **This is a work in progress.**
+***
+#### **This is a work in progress.**
