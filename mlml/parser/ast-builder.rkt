@@ -5,7 +5,10 @@
 
 (provide build-primary
          build-expr
-         build-binary-expr)
+         build-binary-expr
+        build-block
+         build-terminated-expr
+         build-definition)
 
 (define (build-primary tree)
   (match tree
@@ -19,6 +22,11 @@
      (identifier-expr id #f)]
      [(list 'primary-expression (list 'expression child))
       (build-expr child)]
+      [(list 'primary-expression
+       (list 'function-application
+             name
+             (list* 'argument-list arguments)))
+ (call-expr name (map build-expr arguments) #f)]
      [_ (error 'build-primary "Unsupported primary expression: ~a" tree)]
      ))
 ; startign expressions
@@ -50,3 +58,37 @@
   rest)]
     [_ (error 'build-binary-expr
               "Invalid operator chain: ~a" remaining)]))
+
+
+(define (build-block tree)
+  (match tree
+    [(list 'block child)
+     (build-terminated-expr child)]
+    [_ (error 'build-block "Unsupported block: ~a" tree)]))
+
+(define (build-terminated-expr tree)
+  (match tree
+    [(list 'terminated-expression expr)
+     (build-expr expr)]
+    [(list 'terminated-expression
+           condition
+           (list 'conditional-suffix then-branch else-branch))
+     (conditional-expr
+      (build-expr condition)
+      (build-block then-branch)
+      (build-block else-branch)
+      #f)]
+    [_ (error 'build-terminated-expr
+              "Unsupported terminated expression: ~a" tree)]))
+
+
+(define (build-definition tree)
+  (match tree
+    [(list 'definition
+           (list 'value-definition name expr))
+     (value-definition
+      name
+      (build-terminated-expr expr)
+      #f)]
+    [_ (error 'build-definition
+              "Unsupported definition: ~a" tree)]))
