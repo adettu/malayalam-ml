@@ -18,6 +18,7 @@
 )
 
 ;errors need to fix the struct names to be more descriptive and not conflict with racket keywords
+; expeiment
  (struct program (definitions span)
   #:transparent)
   (struct value-definition (name expression span) #:transparent)

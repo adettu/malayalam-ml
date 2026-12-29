@@ -3,3 +3,4 @@ extras/
 mlml/lexer/compiled/
 *.zo
 *.dep
+mlml/parser/compiled/
