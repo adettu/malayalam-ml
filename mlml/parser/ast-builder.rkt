@@ -4,7 +4,8 @@
          "../ast/ast.rkt")
 
 (provide build-primary
-         build-expr)
+         build-expr
+         build-binary-expr)
 
 (define (build-primary tree)
   (match tree
@@ -16,6 +17,8 @@
      (string-expr s #f)]
     [(list 'primary-expression (? symbol? id))
      (identifier-expr id #f)]
+     [(list 'primary-expression (list 'expression child))
+      (build-expr child)]
      [_ (error 'build-primary "Unsupported primary expression: ~a" tree)]
      ))
 ; startign expressions
@@ -24,21 +27,26 @@
 (match tree
     [(list 'expression child)(build-expr child)]
     [(list 'comparison-expression child)(build-expr child)]
-    [(list 'additive-expression child)(build-expr child)]
-    [(list 'multiplicative-expression child)(build-expr child)]
     [(list 'unary-expression child)(build-expr child)]
     [(list 'primary-expression child)(build-primary tree)]
     [(list 'unary-expression 'MINUS operand)
      (unary-expr 'MINUS (build-expr operand) #f)]
-    [(list 'multiplicative-expression left 'STAR right)
-     (binary-expr 'STAR (build-expr left) (build-expr right) #f)]
-    [(list 'multiplicative-expression left 'SLASH right)
-     (binary-expr 'SLASH (build-expr left) (build-expr right) #f)]
-    [(list 'additive-expression left 'PLUS right)
-     (binary-expr 'PLUS (build-expr left) (build-expr right) #f)]
-    [(list 'additive-expression left 'MINUS right)
-     (binary-expr 'MINUS (build-expr left) (build-expr right) #f)]
+    [(list* 'additive-expression first remaining)
+     (build-binary-expr (build-expr first) remaining)]
+    [(list* 'multiplicative-expression first remaining)
+     (build-binary-expr (build-expr first) remaining)]
     [(list 'comparison-expression left (list 'comparison-operator op) right)
      (binary-expr op (build-expr left) (build-expr right) #f)]
     [_ (error 'build-expr "Unsupported expression: ~a" tree)]
     ))
+
+
+;define  a helper function here to help with tht binary epxression
+(define (build-binary-expr left remaining)
+  (match remaining
+    ['() left]
+    [(list* operator right rest) (build-binary-expr
+  (binary-expr operator left (build-expr right) #f)
+  rest)]
+    [_ (error 'build-binary-expr
+              "Invalid operator chain: ~a" remaining)]))
