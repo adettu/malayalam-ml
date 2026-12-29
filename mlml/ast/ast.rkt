@@ -16,6 +16,8 @@
  (struct-out primitive-type)
  (struct-out function-type)
 )
+
+;errors need to fix the struct names to be more descriptive and not conflict with racket keywords
  (struct program (definitions)
   #:transparent)
   (struct value-definition (name expression value) #:transparent)
