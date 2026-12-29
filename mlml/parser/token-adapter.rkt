@@ -6,10 +6,26 @@
 (provide adapt-token
          adapt-tokens)
 
+; i 'm using brag:token to adapt the tokens from the lexer to the brag parser.
+
 (define (adapt-token t)
+  (define kind (token-kind t))
+  (define span (token-span t))
+  (define start (source-span-start span))
+  (define end (source-span-end span))
   (brag:token
-   (token-kind t)
-   (token-value t)))
+  kind
+  (case kind
+     [(INTEGER STRING IDENTIFIER) (token-value t)]
+     [(TRUE) #t]
+     [(FALSE) #f]
+     [else kind])
+   #:line (source-position-line start)
+   #:column (sub1 (source-position-column start))
+   #:position (add1 (source-position-byte-offset start))
+   #:span (- (source-position-byte-offset end)
+             (source-position-byte-offset start))
+  ))
 
 (define (adapt-tokens tokens)
   (for/list ([t (in-list tokens)]
