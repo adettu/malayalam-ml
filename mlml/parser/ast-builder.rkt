@@ -8,7 +8,10 @@
          build-binary-expr
         build-block
          build-terminated-expr
-         build-definition)
+         build-definition
+         build-function-body 
+         build-type
+         build-program)
 
 (define (build-primary tree)
   (match tree
@@ -60,6 +63,9 @@
               "Invalid operator chain: ~a" remaining)]))
 
 
+#|All these below were wriiten with th help of chatgpt and the help of the grammar file.I'm too lazy to write them myself.
+ I will need to test these functions to see if they work correctly. 
+|#
 (define (build-block tree)
   (match tree
     [(list 'block child)
@@ -90,5 +96,53 @@
       name
       (build-terminated-expr expr)
       #f)]
+      [(list 'definition
+       (list 'function-definition
+             name
+             (list* 'parameter-list parameters)
+             body))
+            (function-definition
+            name
+            parameters
+            (build-function-body body)
+            #f)]
+    [(list 'definition
+       (list 'type-declaration name type))
+ (type-declaration name (build-type type) #f)]
     [_ (error 'build-definition
               "Unsupported definition: ~a" tree)]))
+
+(define (build-function-body tree)
+  (match tree
+    [(list 'function-body
+           (list 'terminated-expression children ...))
+     (build-terminated-expr
+      (cons 'terminated-expression children))]
+    [(list 'function-body (list 'block child))
+     (build-block (list 'block child))]
+    [_ (error 'build-function-body
+              "Unsupported function body: ~a" tree)]))
+
+(define (build-type tree)
+  (match tree
+    [(list 'type (list 'primitive-type name))
+     (primitive-type name #f)]
+    [(list 'type (list 'primitive-type name) 'ARROW return-type)
+     (function-type
+      (list (primitive-type name #f))
+      (build-type return-type)
+      #f)]
+    [(list 'type (list* 'type-list parameter-types) 'ARROW return-type)
+     (function-type
+      (map build-type parameter-types)
+      (build-type return-type)
+      #f)]
+    [_ (error 'build-type "Unsupported type: ~a" tree)]))
+
+; final AST builder function to build the entire program
+
+(define (build-program tree)
+  (match tree
+    [(list* 'program definitions)
+     (program (map build-definition definitions) #f)]
+    [_ (error 'build-program "Unsupported program: ~a" tree)]))
