@@ -8,12 +8,12 @@
 (define (build-primary tree)
   (match tree
     [(list 'primary-expression (? exact-integer? n))
-     (integer-expr n (#f))]
+     (integer-expr n #f)]
     [(list 'primary-expression (? boolean? b))
-     (boolean-expr b (#f))]
+     (boolean-expr b #f)]
     [(list 'primary-expression (? string? s))
-     (string-expr s (#f))]
+     (string-expr s #f)]
     [(list 'primary-expression (? symbol? id))
-     (identifier-expr id (#f))]
+     (identifier-expr id #f)]
      [_ (error 'build-primary "Unsupported primary expression: ~a" tree)]
      ))
