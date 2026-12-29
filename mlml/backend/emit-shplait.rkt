@@ -6,13 +6,14 @@
          (only-in "../parser/token-adapter.rkt" adapt-tokens)
          (only-in "../parser/grammar.rkt" parse)
          (only-in "../parser/ast-builder.rkt" build-program)
-         "shplait-codegen.rkt")
+         "shplait-codegen.rkt"
+         "../diagnostics/validate.rkt")
 
 (provide compile-source)
 ;emit shplait code from mlml source code
 (define (compile-source source #:show-values [show-values? #f])
   (define tokens (tokenize source))
-  (define ast (build-program (parse (adapt-tokens tokens)) tokens))
+  (define ast (validate-program (build-program (parse (adapt-tokens tokens)) tokens)))
   (define observed
     (if show-values?
         (for/list ([definition (in-list (program-definitions ast))]
