@@ -16,7 +16,8 @@
   (brag:token
   kind
   (case kind
-     [(INTEGER STRING IDENTIFIER) (token-value t)]
+     [(INTEGER STRING ) (token-value t)]
+     [(IDENTIFIER) (string->symbol (token-value t))]
      [(TRUE) #t]
      [(FALSE) #f]
      [else kind])
