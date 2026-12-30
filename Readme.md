@@ -22,19 +22,101 @@ I do not claim to invent anything new or reinvent the wheel. My idea is for this
 
 ## Current Status
 
-The project is still in its early stages. So far, I have worked on the following:
+Malayalam-ML v0.1 is a statically typed, sequential, nonrecursive functional language implemented using Racket, Brag and Shplait. The lexer, parser, AST builder, source mapping, restricted-core type validation, Shplait code generator and Malayalam diagnostics have been implemented.
 
--  ~~Defined the initial syntax of the language.~~
--  ~~Defined the formal grammar using EBNF.~~
--  ~~Defined the lexical specification.~~
--  ~~Created example programs in Malayalam.~~
--  ~~Set up the initial project structure.~~
--  ~~Defined the token representation and source location structures.~~
-- ~~Complete the lexer using Racket's parser-tools.~~
-- ~~Implement the parser and abstract syntax tree (AST).~~
-- Integrate the language with Shplait.
-- Support Malayalam error messages and diagnostics.
-- Complete testing and documentation.
+Release preparation is in progress. The v0.1 grammar and lexical specification remain frozen.
+
+## Quick start
+
+Install [Racket](https://racket-lang.org/) (version 9.3 CS is the development and CI target). From the root of this repository:
+
+```sh
+raco pkg install --auto --link --name malayalam-ml "$(pwd -P)"
+raco mlml --show-values examples/syntax/03-functions.mlml
+```
+
+Expected output:
+
+```text
+25
+```
+
+The package installer resolves Brag, parser-tools and Shplait dependencies. The linked installation uses your existing checkout; it is not yet a package-catalog installation.
+
+If you prefer not to install Malayalam-ML as a package, install its dependencies and execute the entry point from the repository root:
+
+```sh
+raco pkg install --auto --skip-installed parser-tools-lib brag-lib shplait
+racket mlml/main.rkt --show-values examples/syntax/03-functions.mlml
+```
+
+### A small program
+
+Save this as `square.mlml` in UTF-8:
+
+```text
+ഫലനം വർഗം(x) = x * x
+
+നിർവചനം ഫലം = വർഗം(5)
+```
+
+```sh
+raco mlml --show-values square.mlml
+```
+
+### Command-line options
+
+| Command | Behavior |
+| --- | --- |
+| `raco mlml file.mlml` | Type-check and execute the program; no automatic printing |
+| `raco mlml --show-values file.mlml` | Execute and print top-level value bindings |
+| `raco mlml --emit file.mlml` | Emit Shplait source without executing it |
+| `raco mlml --debug file.mlml` | Include original backend diagnostics when available |
+
+For emission followed by explicit backend execution:
+
+```sh
+raco mlml --emit --show-values square.mlml > square.rhm
+racket square.rhm
+```
+
+Emission alone is not a complete type check; ordinary type errors are checked by Shplait before execution.
+
+### Language scope
+
+v0.1 supports integer, Boolean and string values, immutable bindings, arithmetic, comparison, conditionals, named functions, higher-order functions and concrete type annotations. Underconstrained bindings must be annotated. Recursion, forward references, polymorphic bindings and zero-argument functions are outside this release.
+
+### Malayalam input and display
+
+- Save source files as UTF-8 with the `.mlml` extension.
+- Use a Malayalam keyboard layout or transliteration input method provided by your operating system.
+- Use an editor and terminal with Malayalam font fallback and Unicode text shaping, such as a system Malayalam font or Noto Sans Malayalam.
+- Use spaces for indentation. Semicolons are not supported.
+- Identifiers may be Malayalam or English. Keywords must use the specified Malayalam spellings. NFC-equivalent identifiers compare equally, but ZWJ/ZWNJ identifiers are not supported.
+- Diagnostic columns count Unicode scalar values, not visual grapheme widths; displayed character positions can differ in Malayalam.
+- Dedicated syntax highlighting, input assistance and editor integration are not part of v0.1.
+
+### Testing
+
+```sh
+raco test tests/lexer/lexer-test.rkt tests/parser/parser-test.rkt
+raco test -x mlml/
+raco test -s restricted-core mlml/tests/end-to-end-tests.rkt
+```
+
+Expected test counts for the current source: 103 lexer/parser tests, 84 compiler regression tests and 3 restricted-core tests.
+
+### Specifications
+
+- [Language design](docs/language-design.md)
+- [Grammar](docs/grammar.ebnf)
+- [Lexical specification](docs/lexical-spec.md)
+- [Type system](docs/type-system.md)
+- [Semantics and Shplait elaboration](docs/semantics.md)
+- [Terminology](docs/terminology.md)
+- [Example programs](examples/syntax/)
+
+To uninstall the linked package, run `raco pkg remove malayalam-ml`.
 
 ## Future Plans
 

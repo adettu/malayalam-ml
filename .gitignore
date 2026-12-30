@@ -4,3 +4,5 @@ mlml/lexer/compiled/
 *.zo
 *.dep
 mlml/parser/compiled/
+compiled/
+.DS_Store

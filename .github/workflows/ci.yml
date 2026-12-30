@@ -1,0 +1,42 @@
+name: Malayalam-ML CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mlml-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Bogdanp/setup-racket@v1.15
+        with:
+          architecture: x64
+          distribution: full
+          variant: CS
+          version: '9.3'
+      - name: Install Malayalam-ML and dependencies
+        run: raco pkg install --batch --auto --link --name malayalam-ml "$(pwd -P)"
+      - name: Lexer and parser
+        run: raco test tests/lexer/lexer-test.rkt tests/parser/parser-test.rkt
+      - name: Compiler regression tests
+        run: raco test -x mlml/
+      - name: Restricted-core conformance
+        run: raco test -s restricted-core mlml/tests/end-to-end-tests.rkt
+      - name: Installed CLI smoke test
+        shell: bash
+        run: |
+          raco mlml --help
+          test "$(raco mlml --show-values examples/syntax/03-functions.mlml)" = "25"
+          raco mlml --emit --show-values examples/syntax/03-functions.mlml > /tmp/mlml-smoke.rhm
+          test "$(racket /tmp/mlml-smoke.rhm)" = "25"
