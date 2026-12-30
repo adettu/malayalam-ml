@@ -404,5 +404,5 @@ Type annotations are erased after checking or translated into equivalent Shplait
 
 ## 8. Specification status
 
-This is a completed draft of the restricted core, not a mechanically verified type system. The monomorphic inference policy, annotation pairing, integer division, equality restrictions and backend mappings require implementation tests. No independent type checker is claimed.
+This is a completed draft of the restricted core, not a mechanically verified type system. The monomorphic inference policy, annotation pairing, integer division, equality restrictions and backend mappings require implementation tests. The frontend checks restricted-core monomorphism and primitive-only equality; Shplait remains the final type-checking and execution backend.
 

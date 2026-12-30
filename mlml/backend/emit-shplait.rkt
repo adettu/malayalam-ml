@@ -10,7 +10,8 @@
          "shplait-codegen.rkt"
          "source-map.rkt"
          "../diagnostics/diagnostics.rkt"
-         "../diagnostics/validate.rkt")
+         "../diagnostics/validate.rkt"
+         "../types/monomorphic.rkt")
 
 (provide compile-source
          compile-source/mapped)
@@ -25,7 +26,8 @@
   (define tree
     (with-handlers ([exn:fail:parsing? (lambda (e) (raise (localize-parser-error e tokens)))])
       (parse (adapt-tokens tokens))))
-  (define ast (validate-program (build-program tree tokens)))
+  (define ast
+    (validate-monotypes (validate-program (build-program tree tokens))))
   (define observed
     (if show-values?
         (for/list ([definition (in-list (program-definitions ast))]

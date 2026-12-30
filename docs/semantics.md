@@ -150,7 +150,7 @@ The frontend must enforce:
 - Primitive-only equality for == and !=.
 - Type signature pairing and arity.
 
-Reuse Shplait's inference/checking rather than duplicating unification. The implementation needs a backend interface that can check a declaration in the context of previously accepted concrete bindings and reveal its inferred type, as well as the types of equality operands; use concrete source annotations when inference is underconstrained. Freeze accepted types before processing later definitions. The interface is a required behavior, not an assertion that Shplait currently exposes a convenient public query API. Investigate available macro/type-checking hooks, or use staged backend modules and explicit annotations. Do not claim the restricted-core conformance until these checks are demonstrably enforced; an early transpiler can be an incomplete prototype.
+Use Shplait as the final type-checking and execution backend. The frontend performs a restricted-core monomorphic constraint pass over the AST to reject unresolved binding types and nonprimitive equality operands without relying on Shplait's private inference interfaces. It uses concrete source annotations to resolve otherwise underconstrained types and freezes each accepted binding before processing later definitions. Ordinary inconsistent type constraints remain delegated to Shplait so that backend diagnostics retain their original source mapping. Source emission alone is not a complete type check; normal execution performs the backend type check before evaluating the generated module. Do not claim restricted-core conformance until these checks are demonstrably enforced.
 
 The generated target must use no source-exposed Shplait primitives outside the core.
 
