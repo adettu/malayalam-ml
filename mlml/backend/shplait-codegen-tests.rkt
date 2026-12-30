@@ -71,6 +71,21 @@
     (check-equal? (emit-expression (call 'f (call 'g (int 1)) (int 2)))
                   "mlml_66(mlml_67(1), 2)"))
 
+  (test-case "Function calls grouped as operator operands"
+    (define f (call 'f (int 1) (int 2)))
+    (check-equal?
+     (emit-expression (bin 'PLUS f (int 3)))
+     "((mlml_66(1, 2)) + 3)")
+    (check-equal?
+     (emit-expression (bin 'STAR (int 3) f))
+     "(3 * (mlml_66(1, 2)))")
+    (check-equal?
+     (emit-expression (unary-expr 'MINUS f #f))
+     "(0 - (mlml_66(1, 2)))")
+    (check-equal?
+     (emit-expression (bin 'NE f f))
+     "(!((mlml_66(1, 2)) == (mlml_66(1, 2))))"))
+
   (test-case "Primitive and function types"
     (check-equal? (emit-type int-type) "Int")
     (check-equal? (emit-type bool-type) "Boolean")

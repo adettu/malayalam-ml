@@ -52,6 +52,12 @@
   (hash 'PLUS "+" 'MINUS "-" 'STAR "*" 'SLASH "/"
         'EQ "==" 'LT "<" 'GT ">" 'LE "<=" 'GE ">="))
 
+(define (emit-operand expr)
+  (define rendered (emit-inline expr))
+  (if (call-expr? expr)
+      (code-with-span (code-cat "(" rendered ")") (call-expr-span expr))
+      rendered))
+
 (define (emit-inline expr)
   (match expr
     [(integer-expr n span) (code-with-span (number->string n) span)]
@@ -59,10 +65,10 @@
     [(string-expr s span) (code-with-span (format "~s" s) span)]
     [(identifier-expr name span) (code-with-span (encode-identifier name) span)]
     [(unary-expr 'MINUS operand span)
-     (code-with-span (code-cat "(0 - " (emit-inline operand) ")") span)]
+     (code-with-span (code-cat "(0 - " (emit-operand operand) ")") span)]
     [(binary-expr 'NE left right span)
      (code-with-span
-      (code-cat "(!(" (emit-inline left) " == " (emit-inline right) "))")
+      (code-cat "(!(" (emit-operand left) " == " (emit-operand right) "))")
       span)]
     [(binary-expr operator left right span)
      (define op
@@ -70,7 +76,7 @@
                  (lambda () (error 'emit-expression
                                    "Unsupported binary operator: ~a" operator))))
      (code-with-span
-      (code-cat "(" (emit-inline left) " " op " " (emit-inline right) ")")
+      (code-cat "(" (emit-operand left) " " op " " (emit-operand right) ")")
       span)]
     [(call-expr name arguments span)
      (code-with-span
