@@ -2,9 +2,11 @@
 ;genetate shplait code from mlml AST
 ;used chat GPT to generate this code, but it was not very helpful. I had to fix a lot of errors and add some missing features.
 (require racket/match
-         "../ast/ast.rkt")
+         "../ast/ast.rkt"
+         "source-map.rkt")
 
 (provide ast->shplait
+         ast->shplait/mapped
          emit-type
          emit-expression
          encode-identifier)
@@ -20,25 +22,30 @@
     "_")))
 
 (define (emit-type type)
+  (generated-code-text (emit-type/mapped type)))
+
+(define (emit-type/mapped type)
   (match type
-    [(primitive-type 'INT_TYPE _) "Int"]
-    [(primitive-type 'BOOL_TYPE _) "Boolean"]
-    [(primitive-type 'STRING_TYPE _) "String"]
-    [(function-type parameter-types return-type _)
+    [(primitive-type 'INT_TYPE span) (code-with-span "Int" span)]
+    [(primitive-type 'BOOL_TYPE span) (code-with-span "Boolean" span)]
+    [(primitive-type 'STRING_TYPE span) (code-with-span "String" span)]
+    [(function-type parameter-types return-type span)
      (define parameters (map emit-parameter-type parameter-types))
      (define left
        (cond
          [(null? parameters)
           (error 'emit-type "Function types require at least one parameter")]
          [(null? (cdr parameters)) (car parameters)]
-         [else (format "(~a)" (string-join parameters ", "))]))
-     (format "~a -> ~a" left (emit-parameter-type return-type))]
+         [else (code-cat "(" (code-join parameters ", ") ")")]))
+     (code-with-span
+      (code-cat left " -> " (emit-parameter-type return-type))
+      span)]
     [_ (error 'emit-type "Unsupported type: ~a" type)]))
 
 (define (emit-parameter-type type)
-  (define rendered (emit-type type))
+  (define rendered (emit-type/mapped type))
   (if (function-type? type)
-      (format "(~a)" rendered)
+      (code-cat "(" rendered ")")
       rendered))
 
 (define binary-operators
@@ -47,23 +54,29 @@
 
 (define (emit-inline expr)
   (match expr
-    [(integer-expr n _) (number->string n)]
-    [(boolean-expr b _) (if b "#true" "#false")]
-    [(string-expr s _) (format "~s" s)]
-    [(identifier-expr name _) (encode-identifier name)]
-    [(unary-expr 'MINUS operand _)
-     (format "(0 - ~a)" (emit-inline operand))]
-    [(binary-expr 'NE left right _)
-     (format "(!(~a == ~a))" (emit-inline left) (emit-inline right))]
-    [(binary-expr operator left right _)
+    [(integer-expr n span) (code-with-span (number->string n) span)]
+    [(boolean-expr b span) (code-with-span (if b "#true" "#false") span)]
+    [(string-expr s span) (code-with-span (format "~s" s) span)]
+    [(identifier-expr name span) (code-with-span (encode-identifier name) span)]
+    [(unary-expr 'MINUS operand span)
+     (code-with-span (code-cat "(0 - " (emit-inline operand) ")") span)]
+    [(binary-expr 'NE left right span)
+     (code-with-span
+      (code-cat "(!(" (emit-inline left) " == " (emit-inline right) "))")
+      span)]
+    [(binary-expr operator left right span)
      (define op
        (hash-ref binary-operators operator
                  (lambda () (error 'emit-expression
                                    "Unsupported binary operator: ~a" operator))))
-     (format "(~a ~a ~a)" (emit-inline left) op (emit-inline right))]
-    [(call-expr name arguments _)
-     (format "~a(~a)" (encode-identifier name)
-             (string-join (map emit-inline arguments) ", "))]
+     (code-with-span
+      (code-cat "(" (emit-inline left) " " op " " (emit-inline right) ")")
+      span)]
+    [(call-expr name arguments span)
+     (code-with-span
+      (code-cat (encode-identifier name) "("
+                (code-join (map emit-inline arguments) ", ") ")")
+      span)]
     [_ (error 'emit-expression "Unsupported inline expression: ~a" expr)]))
 
 (define (indent width)
@@ -71,21 +84,23 @@
 
 (define (emit-branch expr width)
   (if (conditional-expr? expr)
-      (string-append (indent width) "|\n"
-                     (emit-body expr (+ width 2)))
-      (string-append (indent width) "| " (emit-inline expr))))
+      (code-cat (indent width) "|\n"
+                (emit-body expr (+ width 2)))
+      (code-cat (indent width) "| " (emit-inline expr))))
 
 (define (emit-body expr width)
   (match expr
-    [(conditional-expr condition consequent alternative _)
-     (string-append
-      (indent width) "if " (emit-inline condition) "\n"
-      (emit-branch consequent width) "\n"
-      (emit-branch alternative width))]
-    [_ (string-append (indent width) (emit-inline expr))]))
+    [(conditional-expr condition consequent alternative span)
+     (code-with-span
+      (code-cat
+       (indent width) "if " (emit-inline condition) "\n"
+       (emit-branch consequent width) "\n"
+       (emit-branch alternative width))
+      span)]
+    [_ (code-cat (indent width) (emit-inline expr))]))
 
 (define (emit-expression expr)
-  (emit-body expr 0))
+  (generated-code-text (emit-body expr 0)))
 
 (define (collect-declarations definitions)
   (define declarations (make-hash))
@@ -108,9 +123,9 @@
   declarations)
 
 (define (emit-annotation type)
-  (if type (string-append " :: " (emit-type type)) ""))
+  (if type (code-cat " :: " (emit-type/mapped type)) ""))
 
-(define (emit-function name parameters body type)
+(define (emit-function name parameters body type span)
   (when (check-duplicates parameters)
     (error 'ast->shplait "Duplicate parameter in function: ~a" name))
   (define-values (parameter-types return-type)
@@ -125,28 +140,34 @@
   (define rendered-parameters
     (for/list ([parameter (in-list parameters)]
                [parameter-type (in-list parameter-types)])
-      (string-append (encode-identifier parameter)
-                     (emit-annotation parameter-type))))
-  (format "fun ~a(~a)~a:\n~a"
-          (encode-identifier name)
-          (string-join rendered-parameters ", ")
-          (emit-annotation return-type)
-          (emit-body body 2)))
+      (code-cat (encode-identifier parameter)
+                (emit-annotation parameter-type))))
+  (code-with-span
+   (code-cat "fun " (encode-identifier name) "("
+             (code-join rendered-parameters ", ") ")"
+             (emit-annotation return-type) ":\n"
+             (emit-body body 2))
+   span))
 
 (define (emit-definition definition declarations)
   (match definition
-    [(value-definition name expr _)
+    [(value-definition name expr span)
      (define header
-       (string-append "def " (encode-identifier name)
-                      (emit-annotation (hash-ref declarations name #f))))
-     (if (conditional-expr? expr)
-         (string-append header ":\n" (emit-body expr 2))
-         (string-append header " = " (emit-inline expr)))]
-    [(function-definition name parameters body _)
-     (emit-function name parameters body (hash-ref declarations name #f))]
+       (code-cat "def " (encode-identifier name)
+                 (emit-annotation (hash-ref declarations name #f))))
+     (code-with-span
+      (if (conditional-expr? expr)
+          (code-cat header ":\n" (emit-body expr 2))
+          (code-cat header " = " (emit-inline expr)))
+      span)]
+    [(function-definition name parameters body span)
+     (emit-function name parameters body (hash-ref declarations name #f) span)]
     [_ (error 'ast->shplait "Unsupported definition: ~a" definition)]))
 
 (define (ast->shplait ast #:observe [observe '()])
+  (generated-code-text (ast->shplait/mapped ast #:observe observe)))
+
+(define (ast->shplait/mapped ast #:observe [observe '()])
   (unless (program? ast)
     (raise-argument-error 'ast->shplait "program?" ast))
   (define definitions (program-definitions ast))
@@ -165,5 +186,5 @@
        (emit-definition definition declarations))
      (for/list ([name (in-list observe)])
        (format "println(~a)" (encode-identifier name)))))
-  (string-append "#lang shplait\n"
-                 (if (null? forms) "" (string-append (string-join forms "\n\n") "\n"))))
+  (code-cat "#lang shplait\n"
+            (if (null? forms) "" (code-cat (code-join forms "\n\n") "\n"))))
