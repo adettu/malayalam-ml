@@ -9,7 +9,7 @@ I do not claim to invent anything new or reinvent the wheel. My idea is for this
 ## What is this project about?
 - I'm trying to make a Malayalam version of ML, which is a functional programming language. The idea is to make it easier for people who are more comfortable with Malayalam to learn programming and functional programming concepts.
 - Most of the docs and examples will be in Malayalam, but I will try to provide English translations as well.
-- I'm not claining every bot of code is wriiten by me as I will be using LLMs(mostly co-pilot auto complete) to help me write code and documentation, but I will try to make sure that the code is correct and works as intended.
+- I'm not claiming that every bit of code is written by me as I will be using LLMs(mostly co-pilot auto complete) to help me write code and documentation, but I will try to make sure that the code is correct and works as intended.
 - This is my attemp to apply my compiler and programming language knowledge to create a new programming language that is more accessible to people who speak Malayalam.
 - I'm not sure if this will be a successful project, but I will try my best to make it work. I will also try to make it fun and interesting for people who are interested in programming languages and compilers.
 
@@ -30,8 +30,8 @@ The project is still in its early stages. So far, I have worked on the following
 -  ~~Created example programs in Malayalam.~~
 -  ~~Set up the initial project structure.~~
 -  ~~Defined the token representation and source location structures.~~
-- Complete the lexer using Racket's parser-tools.
-- Implement the parser and abstract syntax tree (AST).
+- ~~Complete the lexer using Racket's parser-tools.~~
+- ~~Implement the parser and abstract syntax tree (AST).~~
 - Integrate the language with Shplait.
 - Support Malayalam error messages and diagnostics.
 - Complete testing and documentation.
