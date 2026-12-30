@@ -1,0 +1,104 @@
+{
+  "name": "malayalam-ml",
+  "displayName": "Malayalam-ML",
+  "description": "Malayalam-ML editor support and a Unicode-friendly runner.",
+  "version": "0.1.0",
+  "publisher": "mlml-local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:mlml",
+    "onCommand:mlml.run",
+    "onCommand:mlml.stop"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "mlml",
+        "aliases": [
+          "Malayalam-ML",
+          "mlml"
+        ],
+        "extensions": [
+          ".mlml"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "mlml",
+        "scopeName": "source.mlml",
+        "path": "./syntaxes/mlml.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "mlml",
+        "path": "./snippets/mlml.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "mlml.run",
+        "title": "Malayalam-ML: Run Current File",
+        "icon": "$(play)"
+      },
+      {
+        "command": "mlml.stop",
+        "title": "Malayalam-ML: Stop Running Program"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "mlml.run",
+          "when": "resourceLangId == mlml",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Malayalam-ML",
+      "properties": {
+        "mlml.racoPath": {
+          "type": "string",
+          "default": "raco",
+          "scope": "machine",
+          "description": "Path to the Racket raco executable."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "[mlml]": {
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true,
+        "editor.quickSuggestions": {
+          "other": "on",
+          "comments": "off",
+          "strings": "off"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xavier-s-a/malayalam-ml.git"
+  }
+}

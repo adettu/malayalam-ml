@@ -1,0 +1,23 @@
+{
+  "Value definition": {
+    "prefix": "defn",
+    "body": "നിർവചനം ${1:പേര്} = ${2:10}",
+    "description": "Define a value"
+  },
+  "Function definition": {
+    "prefix": "fun1",
+    "body": "ഫലനം ${1:വർഗം}(${2:x}) = ${3:x * x}",
+    "description": "Define a function with one parameter"
+  },
+  "Conditional function": {
+    "prefix": "ifblock",
+    "body": [
+      "ഫലനം ${1:കേവലമൂല്യം}(${2:x}) =",
+      "    ${2} >= 0 എങ്കിൽ:",
+      "        ${2}",
+      "    അല്ലെങ്കിൽ:",
+      "        -${2}"
+    ],
+    "description": "Define a conditional function"
+  }
+}

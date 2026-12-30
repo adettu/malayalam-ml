@@ -1,0 +1,49 @@
+{
+  "name": "Malayalam-ML",
+  "scopeName": "source.mlml",
+  "patterns": [
+    {
+      "name": "comment.line.double-slash.mlml",
+      "match": "//.*$"
+    },
+    {
+      "name": "string.quoted.double.mlml",
+      "begin": "\"",
+      "end": "\"|$",
+      "patterns": [
+        {
+          "name": "constant.character.escape.mlml",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "keyword.declaration.mlml",
+      "match": "(?<![A-Za-z0-9_\\x{0D00}-\\x{0D7F}])(?:നിർവചനം|ഫലനം)(?![A-Za-z0-9_\\x{0D00}-\\x{0D7F}])"
+    },
+    {
+      "name": "keyword.control.mlml",
+      "match": "(?<![A-Za-z0-9_\\x{0D00}-\\x{0D7F}])(?:എങ്കിൽ|അല്ലെങ്കിൽ)(?![A-Za-z0-9_\\x{0D00}-\\x{0D7F}])"
+    },
+    {
+      "name": "storage.type.mlml",
+      "match": "(?<![A-Za-z0-9_\\x{0D00}-\\x{0D7F}])(?:പൂർണ്ണസംഖ്യ|ബൂലിയൻ|വാക്യം)(?![A-Za-z0-9_\\x{0D00}-\\x{0D7F}])"
+    },
+    {
+      "name": "constant.language.boolean.mlml",
+      "match": "(?<![A-Za-z0-9_\\x{0D00}-\\x{0D7F}])(?:ശരി|തെറ്റ്)(?![A-Za-z0-9_\\x{0D00}-\\x{0D7F}])"
+    },
+    {
+      "name": "constant.numeric.integer.mlml",
+      "match": "(?<![A-Za-z0-9_\\x{0D00}-\\x{0D7F}])[0-9]+(?![A-Za-z0-9_\\x{0D00}-\\x{0D7F}])"
+    },
+    {
+      "name": "keyword.operator.mlml",
+      "match": "->|==|!=|<=|>=|[+*/=<>-]"
+    },
+    {
+      "name": "punctuation.separator.mlml",
+      "match": "[,:()]"
+    }
+  ]
+}
