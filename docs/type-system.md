@@ -212,7 +212,7 @@ This means that checking definition $d$ transforms environment $\Gamma$ into env
 \frac{
 \Gamma\vdash e:\tau
 \qquad
-x\notin\operatorname{dom}(\Gamma)
+x\notin\mathrm{dom}(\Gamma)
 }{
 \Gamma\vdash
 \mathrm{def}\ x=e
@@ -228,7 +228,7 @@ This rule extends the environment and rejects duplicate top-level names. Immutab
 \frac{
 \begin{gathered}
 \Gamma[x_1:\tau_1,\ldots,x_n:\tau_n]\vdash e:\tau_r\\
-f\notin\operatorname{dom}(\Gamma)\qquad
+f\notin\mathrm{dom}(\Gamma)\qquad
 \forall i\ne j,\ x_i\ne x_j
 \end{gathered}
 }{
@@ -282,7 +282,7 @@ The number of arguments must equal the number of parameters, and each argument m
 \frac{
 \Gamma\vdash e:\tau
 \qquad
-x\notin\operatorname{dom}(\Gamma)
+x\notin\mathrm{dom}(\Gamma)
 }{
 \Gamma\vdash
 (x:\tau;\ \mathrm{def}\ x=e)
@@ -312,7 +312,7 @@ The frontend must associate separate type declarations with their corresponding 
 
 ```math
 \frac{\Gamma\vdash e:\tau}
-{\Gamma\vdash\operatorname{block}(e):\tau}
+{\Gamma\vdash\mathrm{block}(e):\tau}
 ```
 
 Since v0.1 blocks contain exactly one expression, the type of a block is simply the type of its expression.
@@ -384,7 +384,7 @@ Let $\tau_f=(\tau_1,\ldots,\tau_n)\to\tau_r$ and let the annotation and definiti
 ```math
 \frac{\begin{gathered}
 \Gamma[x_1:\tau_1,\ldots,x_n:\tau_n]\vdash e:\tau_r\\
-f\notin\operatorname{dom}(\Gamma)\qquad \forall i\ne j,\ x_i\ne x_j
+f\notin\mathrm{dom}(\Gamma)\qquad \forall i\ne j,\ x_i\ne x_j
 \end{gathered}}{\Gamma\vdash(f:\tau_f;\ \mathrm{fun}\ f(\overline{x})=e)\Rightarrow\Gamma[f\mapsto\tau_f]}
 ```
 
