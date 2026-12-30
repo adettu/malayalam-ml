@@ -169,7 +169,7 @@ Errors belong to one of these phases:
 
 A diagnostic record contains a stable error code, source span, Malayalam message and optional details (expected and actual types, original identifier, related spans). Keep the raw backend details available in debug mode, not as the normal learner-facing message. A fallback must show the original source position where available rather than inventing a location. Generation, expansion/type checking and execution must each be covered by exception handling.
 
-Illustrative Malayalam messages (review wording with educators):
+Illustrative Malayalam messages :
 
 | Code | Message |
 |---|---|
@@ -182,6 +182,8 @@ Illustrative Malayalam messages (review wording with educators):
 
 ## 7. Backend conformance checks
 
-Verify positive and negative integer division, mixed arithmetic precedence, unary minus, Unicode strings and escapes, both conditional branches, nested conditionals, function-valued parameters and results, same-primitive equality, rejection of function equality, explicit and inferred types, rejection of polymorphic/underconstrained bindings, and all source-localized errors.
+~~Verify positive and negative integer division, mixed arithmetic precedence, unary minus, Unicode strings and escapes, both conditional branches, nested conditionals, function-valued parameters and results, same-primitive equality, rejection of function equality, explicit and inferred types, rejection of polymorphic/underconstrained bindings, and all source-localized errors.~~
 
-Consult the official [Shplait definitions](https://docs.racket-lang.org/shplait/sec_defn.html), [conditionals](https://docs.racket-lang.org/shplait/sec_cond.html), [types](https://docs.racket-lang.org/shplait/sec_type.html) and [built-in operations](https://docs.racket-lang.org/shplait/sec_builtin.html) documentation. The documented behavior supports the basic mappings, including integer division and Boolean syntax. Execute the emitted modules in the installed backend before treating these examples as verified.
+The official [Shplait definitions](https://docs.racket-lang.org/shplait/sec_defn.html), [conditionals](https://docs.racket-lang.org/shplait/sec_cond.html), [types](https://docs.racket-lang.org/shplait/sec_type.html) and [built-in operations](https://docs.racket-lang.org/shplait/sec_builtin.html) documentation. The documented behavior supports the basic mappings, including integer division and Boolean syntax. Execute the emitted modules in the installed backend before treating these examples as verified.
+
+NB: This dcoument has been genetated by ChatGPT and may contain errors.

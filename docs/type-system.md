@@ -7,14 +7,16 @@ Environments are finite maps; parameter bindings shadow outer bindings. All func
 
 ## 2.1 Type syntax
 The formal type language is:
-$$
+
+```math
 \tau ::= \mathrm{Int}
 \mid \mathrm{Bool}
 \mid \mathrm{String}
 \mid (\tau_1,\ldots,\tau_n)\to\tau
-$$
+```
 
 Where $n\geq 1$.
+
 | Formal notation | Meaning |
 |---|---|
 | $\mathrm{Int}$ | പൂർണ്ണസംഖ്യ |
@@ -25,37 +27,42 @@ Where $n\geq 1$.
 | $e$ | വ്യഞ്ജകം |
 | $x$ | തിരിച്ചറിയൽനാമം |
 The type system uses the standard typing judgment:
-$$
+
+```math
 \Gamma\vdash e:\tau
-$$
+```
 
 This means that expression $e$ has type $\tau$ under typing environment $\Gamma$.
 ## 2.2 Literal typing rules
 ### T-Int — Integer
-$$
+
+```math
 \frac{n\in\mathbb Z}
 {\Gamma\vdash n:\mathrm{Int}}
-$$
+```
 
 ### T-Bool — Boolean
-$$
+
+```math
 \frac{b\in\{\mathrm{true},\mathrm{false}\}}
 {\Gamma\vdash b:\mathrm{Bool}}
-$$
+```
 
 ### T-String — String
-$$
+
+```math
 \frac{s\text{ is a string literal}}
 {\Gamma\vdash s:\mathrm{String}}
-$$
+```
 
 These rules establish the types of literal expressions without requiring any identifier lookup.
 ## 2.3 Identifier rule
 ### T-Var
-$$
+
+```math
 \frac{x:\tau\in\Gamma}
 {\Gamma\vdash x:\tau}
-$$
+```
 
 An identifier is well-typed if its type exists in the typing environment.
 
@@ -66,14 +73,16 @@ For example, given:
 
 
 The environment becomes (using num as the mathematical name for സംഖ്യ):
-$$
+
+```math
 \Gamma=\{\mathrm{num}:\mathrm{Int}\}
-$$
+```
 
 Subsequent references to സംഖ്യ have type Int.
 ## 2.4 Arithmetic rules
 ### T-Arithmetic
-$$
+
+```math
 \frac{
 \Gamma\vdash e_1:\mathrm{Int}
 \qquad
@@ -81,20 +90,23 @@ $$
 }{
 \Gamma\vdash e_1\mathbin{\odot}e_2:\mathrm{Int}
 }
-$$
+```
 
 Where:
-$$
+
+```math
 \odot\in\{+,-,*,/\}
-$$
+```
 
 ### T-Negation
-$$
+
+```math
 \frac{\Gamma\vdash e:\mathrm{Int}}
 {\Gamma\vdash -e:\mathrm{Int}}
-$$
+```
 
 Examples:
+
 | Expression | Type |
 |---|---|
 | 10 + 20 | Int |
@@ -105,7 +117,8 @@ Examples:
 Division by zero is a runtime error rather than a type error. Integer division is provisionally specified as truncation toward zero; the backend mapping must be tested. Equality restrictions must also be enforced if Shplait accepts a broader set of operands.
 ## 2.5 Comparison rules
 ### T-Comparison
-$$
+
+```math
 \frac{
 \Gamma\vdash e_1:\mathrm{Int}
 \qquad
@@ -113,15 +126,17 @@ $$
 }{
 \Gamma\vdash e_1\mathbin{\odot}e_2:\mathrm{Bool}
 }
-$$
+```
 
 Where:
-$$
+
+```math
 \odot\in\{<,>,\leq,\geq\}
-$$
+```
 
 ### T-Equality
-$$
+
+```math
 \frac{
 \Gamma\vdash e_1:\tau
 \qquad
@@ -131,17 +146,19 @@ $$
 }{
 \Gamma\vdash e_1\mathbin{\odot}e_2:\mathrm{Bool}
 }
-$$
+```
 
 Where:
-$$
+
+```math
 \odot\in\{==,\neq\}
-$$
+```
 
 Equality is restricted to operands of the same primitive type in v0.1.
 ## 2.6 Conditional rule
 ### T-If
-$$
+
+```math
 \frac{
 \Gamma\vdash e_c:\mathrm{Bool}
 \qquad
@@ -153,7 +170,7 @@ $$
 \mathrm{if}\ e_c\ \mathrm{then}\ e_1\
 \mathrm{else}\ e_2:\tau
 }
-$$
+```
 
 This rule establishes three requirements:
 - The condition must be Boolean.
@@ -182,14 +199,16 @@ Invalid example:
 The first branch has type Int, whereas the second branch has type Bool.
 ## 2.7 Value definition rule
 Definitions extend the typing environment. Introduce a separate judgment for declarations:
-$$
+
+```math
 \Gamma\vdash d\Rightarrow\Gamma'
-$$
+```
 
 This means that checking definition $d$ transforms environment $\Gamma$ into environment $\Gamma'$.
 
 ### T-Def
-$$
+
+```math
 \frac{
 \Gamma\vdash e:\tau
 \qquad
@@ -199,12 +218,13 @@ x\notin\operatorname{dom}(\Gamma)
 \mathrm{def}\ x=e
 \Rightarrow\Gamma[x\mapsto\tau]
 }
-$$
+```
 
 This rule extends the environment and rejects duplicate top-level names. Immutability is additionally enforced by the absence of assignment syntax.
 ## 2.8 Function definition rule
 ### T-Fun
-$$
+
+```math
 \frac{
 \begin{gathered}
 \Gamma[x_1:\tau_1,\ldots,x_n:\tau_n]\vdash e:\tau_r\\
@@ -217,7 +237,7 @@ f\notin\operatorname{dom}(\Gamma)\qquad
 \Rightarrow
 \Gamma[f\mapsto(\tau_1,\ldots,\tau_n)\to\tau_r]
 }
-$$
+```
 
 This is the basic nonrecursive function rule, assuming fresh function names and distinct parameter names.
 
@@ -228,14 +248,16 @@ For example:
 
 
 The unique concrete function type satisfying these constraints is (add denotes സങ്കലനം):
-$$
+
+```math
 \mathrm{add}:
 (\mathrm{Int},\mathrm{Int})\to\mathrm{Int}
-$$
+```
 
 ## 2.9 Function application rule
 ### T-App
-$$
+
+```math
 \frac{
 \Gamma\vdash f:(\tau_1,\ldots,\tau_n)\to\tau_r
 \qquad
@@ -243,9 +265,10 @@ $$
 }{
 \Gamma\vdash f(e_1,\ldots,e_n):\tau_r
 }
-$$
+```
 
 The number of arguments must equal the number of parameters, and each argument must have its corresponding parameter type.
+
 | Application | Result |
 |---|---|
 | സങ്കലനം(10, 20) | Int |
@@ -254,7 +277,8 @@ The number of arguments must equal the number of parameters, and each argument m
 | സങ്കലനം(10, 20, 30) | Arity error |
 ## 2.10 Explicit type annotation rule
 ### T-Annotation
-$$
+
+```math
 \frac{
 \Gamma\vdash e:\tau
 \qquad
@@ -264,7 +288,7 @@ x\notin\operatorname{dom}(\Gamma)
 (x:\tau;\ \mathrm{def}\ x=e)
 \Rightarrow\Gamma[x\mapsto\tau]
 }
-$$
+```
 
 The annotation and its associated definition must agree.
 
@@ -285,10 +309,11 @@ Invalid:
 The frontend must associate separate type declarations with their corresponding definitions before elaborating them into Shplait.
 ## 2.11 Block rule
 ### T-Block
-$$
+
+```math
 \frac{\Gamma\vdash e:\tau}
 {\Gamma\vdash\operatorname{block}(e):\tau}
-$$
+```
 
 Since v0.1 blocks contain exactly one expression, the type of a block is simply the type of its expression.
 ## 3. Example of a complete typing derivation
@@ -300,12 +325,14 @@ Consider:
 
 
 Assume:
-$$
+
+```math
 \Gamma_1=\{x:\mathrm{Int}\}
-$$
+```
 
 The function body's typing derivation is:
-$$
+
+```math
 \frac{
 \displaystyle\frac{x:\mathrm{Int}\in\Gamma_1}
 {\Gamma_1\vdash x:\mathrm{Int}}
@@ -315,15 +342,17 @@ $$
 }{
 \Gamma_1\vdash x*x:\mathrm{Int}
 }
-$$
+```
 
 Therefore, the function has type:
-$$
+
+```math
 \mathrm{square}:\mathrm{Int}\to\mathrm{Int}
-$$
+```
 
 Let $\Gamma_2=\{\mathrm{square}:\mathrm{Int}\to\mathrm{Int}\}$, where square denotes വർഗം. The function application is then checked:
-$$
+
+```math
 \frac{
 \Gamma_2\vdash\mathrm{square}:
 \mathrm{Int}\to\mathrm{Int}
@@ -332,16 +361,17 @@ $$
 }{
 \Gamma_2\vdash\mathrm{square}(5):\mathrm{Int}
 }
-$$
+```
 
 The final environment is (result denotes ഫലം):
-$$
+
+```math
 \Gamma_3=
 \begin{cases}
 \mathrm{square}:\mathrm{Int}\to\mathrm{Int}\\
 \mathrm{result}:\mathrm{Int}
 \end{cases}
-$$
+```
 
 This is the formal justification for why the program is well-typed.
 
@@ -351,12 +381,12 @@ This is the formal justification for why the program is well-typed.
 
 Let $\tau_f=(\tau_1,\ldots,\tau_n)\to\tau_r$ and let the annotation and definition have the same name and arity.
 
-$$
+```math
 \frac{\begin{gathered}
 \Gamma[x_1:\tau_1,\ldots,x_n:\tau_n]\vdash e:\tau_r\\
 f\notin\operatorname{dom}(\Gamma)\qquad \forall i\ne j,\ x_i\ne x_j
 \end{gathered}}{\Gamma\vdash(f:\tau_f;\ \mathrm{fun}\ f(\overline{x})=e)\Rightarrow\Gamma[f\mapsto\tau_f]}
-$$
+```
 
 ```text
 വർഗം : പൂർണ്ണസംഖ്യ -> പൂർണ്ണസംഖ്യ
@@ -369,15 +399,15 @@ After annotation pairing, a program is a sequence of definitions (including anno
 
 ### T-Program-Empty
 
-$$
+```math
 \frac{}{\Gamma\vdash\epsilon\Rightarrow\Gamma}
-$$
+```
 
 ### T-Program-Sequence
 
-$$
+```math
 \frac{\Gamma\vdash d\Rightarrow\Gamma'\qquad\Gamma'\vdash P\Rightarrow\Gamma''}{\Gamma\vdash d;P\Rightarrow\Gamma''}
-$$
+```
 
 A program is well-typed if there exists a final environment $\Gamma_f$ such that $\varnothing\vdash P\Rightarrow\Gamma_f$. Forward references and recursive definitions are excluded from this core. Parentheses preserve expression type.
 
